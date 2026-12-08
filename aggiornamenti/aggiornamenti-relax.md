@@ -4,6 +4,33 @@ description: In questa sezioni trovi un log di tutti i cambiamenti fatti a Relax
 
 # 🆕 Aggiornamenti Relax
 
+## Relax 16.2.0 - 08 Dicembre 2026
+
+**Ristorante - Registro storni e sconti (DB 16.2.0):**
+
+* Nuovo flag **Registro storni e sconti** in **Impostazioni → Ristorante**, scheda **Ulteriori Personalizzazioni**. L'impostazione vale per tutte le postazioni ed è spenta di default: da spenta non cambia nulla.
+* Con il flag attivo Relax registra le riduzioni fatte su comande e conti, con data e ora, operatore e postazione. Serve ad esempio a scoprire piatti confermati in comanda e poi tolti al momento del conto. Vengono registrati:
+  * piatti e varianti già inviati in cucina, eliminati dalla comanda o con quantità ridotta. Togliere qualcosa non ancora inviato resta una semplice correzione e non viene registrato;
+  * prezzi abbassati, sconti sulla riga o sul totale, maggiorazioni ridotte o tolte, sia in comanda sia nel conto;
+  * piatti, maggiorazioni e quote del **conto alla romana** presenti in comanda ma non inclusi nel conto. Nel conto unico vale per tutti i piatti della comanda, anche quelli non ancora confermati;
+  * tavoli liberati, o comande del tavolo eliminate, senza aver fatto il conto.
+* Non vengono registrati gli sconti automatici: sconto cliente, fidelity e promozioni.
+* L'elenco si trova in **Gestione → Statistiche → Registro Storni**. La voce compare solo con il flag attivo ed è riservata agli amministratori. Per ogni registrazione riporta evento, sala, tavolo, comanda, articolo, quantità, importo, l'operatore che ha fatto la modifica, quello che aveva inserito la riga e la postazione.
+* Il pulsante **Filtra per data** mostra solo le registrazioni di un periodo e si somma ai normali filtri dell'elenco.
+* In **Verifica di Cassa**, scheda **Ristorante**, premendo **Alt+F9** compare anche il **Totale Storni** del periodo e dell'operatore scelti, insieme al Totale Comande Eliminate.
+
+**Gestione - Elenco Comande Eliminate (DB 16.2.0):**
+
+* In **Gestione → Documenti Vendita** è disponibile la nuova voce **Comande Eliminate**, subito dopo **Preconti**. Apre l'elenco delle comande eliminate liberando il tavolo, con i filtri e la ricerca dell'elenco documenti.
+* L'elenco contiene le comande eliminate dalle postazioni che hanno attivo il flag **Memorizza Comande eliminate** in **Impostazioni → Ristorante**, scheda **Ulteriori Personalizzazioni**. Il flag vale per la singola postazione.
+
+**Cassa - Barcode con il prefisso degli articoli a peso:**
+
+* Nuovo flag **Cerca prima il barcode intero tra articoli e alias** in **Impostazioni → Articoli**, scheda **Barcode**, accanto a **Prefisso Articoli a peso**. L'impostazione vale per tutte le postazioni ed è spenta di default.
+* Serve quando, oltre ai prodotti a peso, anche alcuni articoli normali hanno un barcode che inizia con lo stesso prefisso, ad esempio **2**.
+* Con il flag attivo, un barcode che inizia con il prefisso viene prima cercato per intero tra articoli e alias, come tutti gli altri barcode. Se corrisponde a un articolo viene inserito come articolo normale, altrimenti viene letto come barcode a peso.
+* Con il flag spento non cambia nulla: un barcode che inizia con il prefisso viene sempre letto come barcode a peso.
+
 ## Relax 16.1.9 - 20 Novembre 2026
 
 **Elenco Documenti - Totali dell'articolo filtrato:**
