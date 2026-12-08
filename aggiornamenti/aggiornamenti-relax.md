@@ -17,7 +17,6 @@ description: In questa sezioni trovi un log di tutti i cambiamenti fatti a Relax
 * Non vengono registrati gli sconti automatici: sconto cliente, fidelity e promozioni.
 * L'elenco si trova in **Gestione → Statistiche → Registro Storni**. La voce compare solo con il flag attivo ed è riservata agli amministratori. Per ogni registrazione riporta evento, sala, tavolo, comanda, articolo, quantità, importo, l'operatore che ha fatto la modifica, quello che aveva inserito la riga e la postazione.
 * Il pulsante **Filtra per data** mostra solo le registrazioni di un periodo e si somma ai normali filtri dell'elenco.
-* In **Verifica di Cassa**, scheda **Ristorante**, premendo **Alt+F9** compare anche il **Totale Storni** del periodo e dell'operatore scelti, insieme al Totale Comande Eliminate.
 
 **Gestione - Elenco Comande Eliminate (DB 16.2.0):**
 
