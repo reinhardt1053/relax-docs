@@ -4,6 +4,27 @@ description: In questa sezioni trovi un log di tutti i cambiamenti fatti a Relax
 
 # 🆕 Aggiornamenti Relax
 
+## Relax 16.2.1 - 11 Dicembre 2026
+
+**Fatture Elettroniche Emesse - Note di credito:**
+
+* Il tasto **Crea Note di Credito** funziona di nuovo per le fatture **TD01** e **TD24**. Da quando la colonna Tipo mostra il codice TD, Relax bloccava ogni fattura con il messaggio "È stata selezionata una nota di credito".
+* La nota di credito generata da questa maschera viene salvata con il codice **TD04**, anche quando la fattura di origine è TD01 o TD24.
+* Dalle autofatture (**TD20** e **TD27**) non si possono generare note di credito: il messaggio ora indica che è stata selezionata un'autofattura.
+
+**Fatture Elettroniche Emesse - Contatori:**
+
+* I contatori in alto (**Da Inviare**, **Consegnate**, **Da Esportare**, ecc.) contano ora anche le **autofatture TD20 e TD27**, che erano già presenti nell'elenco.
+
+**Gestione Documenti - Tasti dell'autofattura:**
+
+* Aprendo un'autofattura da **Gestione → Documenti**, i tasti **Duplica**, **Elimina Autofattura**, **Stampa Etichette** e **Invia a mexal** ora funzionano. Prima non facevano nulla.
+
+**Relax Shaker:**
+
+* Invio anagrafiche: nuovo campo facoltativo `bollo_virtuale` nel formato json, con valore **S** o **N**, inviato a Mexal nel campo PCBES dell'anagrafica. Se il campo manca non cambia nulla; un valore diverso da S o N viene ignorato e segnalato nel log.
+* Invio documenti: per i documenti con sigla **FE** vengono inviati anche la modalità di stampa elettronica (MMMODSTP = E) e il tipo documento elettronico **TD01** (MMTIPELETT).
+
 ## Relax 16.2.0 - 08 Dicembre 2026
 
 **Ristorante - Registro storni e sconti (DB 16.2.0):**
